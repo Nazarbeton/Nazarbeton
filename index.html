@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Назарбетон</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=PT+Serif:wght@400;700&display=swap">
+<style>
+/* Одна колонка: шапка, калькулятор, марки, заявка, контакты */
+:root{--bg:#f4f0e6;--card:#fcfaf4;--fg:#1f2a3d;--mute:#5a6070;--line:#cdbf9c;--accent:#b8975a;--on:#15130d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b29;--card:#1c2435;--fg:#efe8d8;--mute:#b9b6ac;--line:#5d5239;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141b29;--card:#1c2435;--fg:#efe8d8;--mute:#b9b6ac;--line:#5d5239;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:17px/1.55 "PT Serif",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.2rem,9vw,4rem);margin:16px 0 8px;text-transform:uppercase}
+h2{margin:48px 0 12px;font-size:1.7rem}
+.stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--accent) 0 18px,var(--on) 18px 36px)}
+nav{display:flex;gap:18px;flex-wrap:wrap}a{color:inherit}
+.box{background:var(--card);border:1px solid var(--line);padding:18px;display:grid;gap:12px}
+label{display:grid;gap:4px;min-width:0}
+input,select,textarea{font:inherit;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%;box-sizing:border-box}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+button{font:700 1rem "PT Serif",Georgia,serif;padding:12px 18px;background:var(--accent);color:var(--on);border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+output{font:700 1.8rem "Cormorant Garamond",Georgia,serif;font-variant-numeric:tabular-nums}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+.mute{color:var(--mute)}
+/* неоклассика: симметрия, двойные золотые линии */
+h1,h2{text-align:center;font-weight:700}h1{letter-spacing:.06em}
+h1+p{text-align:center}nav{justify-content:center;border-block:3px double var(--accent);padding-block:10px}
+h2::after{content:"";display:block;width:90px;margin:10px auto 0;border-bottom:3px double var(--accent)}
+.stripe{height:6px;background:none;border-block:2px solid var(--accent)}
+.box{border:3px double var(--accent)}
+th{border-bottom:3px double var(--accent)}
+#contacts~p{text-align:center}
+</style>
+</head>
+<body>
+<main>
+<div class="stripe"></div>
+<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" data-l="tg">Тоҷикӣ</button><button type="button" data-l="ru">Русский</button></div>
+<h1>Назарбетон</h1>
+<p>Рассчитайте объём, выберите марку и подготовьте заявку.</p>
+<nav><a href="#calc">Калькулятор</a><a href="#marks">Марки</a><a href="#order">Заявка</a><a href="#contacts">Контакты</a></nav>
+
+<h2 id="calc">Сколько нужно бетона</h2>
+<div class="box">
+<label>Что заливаем<select id="shape"><option value="slab">Плита, пол, стяжка</option><option value="strip">Ленточный фундамент</option><option value="col">Круглые столбы</option></select></label>
+<div class="row">
+<label><span id="la"></span><input id="a" type="number" min="0" step="any"></label>
+<label><span id="lb"></span><input id="b" type="number" min="0" step="any"></label>
+<label><span id="lc"></span><input id="c" type="number" min="0" step="any"></label>
+</div>
+<div><output id="v" aria-live="polite"></output><div class="mute">С запасом 5%. Точный объём проверьте по проекту.</div></div>
+</div>
+
+<h2 id="marks">Марки бетона</h2>
+<div class="t"><table><tr><th>Марка</th><th>Класс</th><th>Обычное применение</th></tr>
+<tr><td>М100</td><td>B7,5</td><td>Подготовка под фундамент</td></tr>
+<tr><td>М150</td><td>B12,5</td><td>Стяжки, дорожки</td></tr>
+<tr><td>М200</td><td>B15</td><td>Отмостки, полы, лёгкие фундаменты</td></tr>
+<tr><td>М250</td><td>B20</td><td>Фундаменты частных домов</td></tr>
+<tr><td>М300</td><td>B22,5</td><td>Фундаменты, лестницы, плиты</td></tr>
+<tr><td>М350</td><td>B25</td><td>Перекрытия, колонны, балки</td></tr>
+<tr><td>М400</td><td>B30</td><td>Конструкции с большой нагрузкой</td></tr>
+<tr><td>М450</td><td>B35</td><td>Мосты, гидротехнические сооружения</td></tr>
+<tr><td>М500</td><td>B40</td><td>Особо прочные конструкции</td></tr></table></div>
+<p class="mute">Для несущих конструкций марку должен назначить проектировщик.</p>
+
+<h2 id="order">Заявка</h2>
+<form class="box" id="f">
+<div class="row"><label>Имя<input id="name" required></label><label>Телефон<input id="tel" type="tel" required></label></div>
+<div class="row"><label>Марка<select id="m"><option>М100</option><option>М150</option><option>М200</option><option selected>М250</option><option>М300</option><option>М350</option><option>М400</option><option>М450</option><option>М500</option></select></label><label>Объём, м³<input id="vol" type="number" min="0.1" step="any" required></label></div>
+<label>Адрес доставки<input id="adr" required></label>
+<button>Составить заявку</button>
+<div id="res" hidden><p>Заявка ещё не отправлена. Скопируйте текст и отправьте нам в мессенджере.</p><textarea id="txt" rows="6" readonly></textarea><button type="button" id="copy">Скопировать</button></div>
+</form>
+
+<h2 id="contacts">Контакты</h2>
+<p>Телефон: <b style="user-select:all"><a href="tel:+992928831323">+992 92 883 13 23</a></b><br>Адрес: <b>Аштский район, село Дусти</b><br>Часы работы: <b>круглосуточно, без выходных</b></p>
+<div class="stripe"></div>
+</main>
+<script>
+const TG={"круглосуточно, без выходных": "шабонарӯзӣ, бе рӯзи истироҳат", "Аштский район, село Дусти": "Ноҳияи Ашт, деҳаи Дӯстӣ", "Рассчитайте объём, выберите марку и подготовьте заявку.": "Мо ҳамаи тамғаҳои бетонро пешниҳод мекунем. Ҳаҷмро ҳисоб кунед, тамғаро интихоб намоед ва дархост тайёр кунед.", "Калькулятор": "Ҳисобкунак", "Марки": "Тамғаҳо", "Заявка": "Дархост", "Контакты": "Тамос", "Сколько нужно бетона": "Чӣ қадар бетон лозим аст", "Что заливаем": "Чиро мерезем", "Плита, пол, стяжка": "Плита, фарш, стяжка", "Ленточный фундамент": "Таҳкурсии тасмашакл", "Круглые столбы": "Сутунҳои мудаввар", "С запасом 5%. Точный объём проверьте по проекту.": "Бо захираи 5%. Ҳаҷми дақиқро аз рӯи лоиҳа санҷед.", "Марки бетона": "Тамғаҳои бетон", "Марка": "Тамға", "Класс": "Синф", "Обычное применение": "Истифодаи маъмулӣ", "Подготовка под фундамент": "Омодасозии зери таҳкурсӣ", "Стяжки, дорожки": "Стяжка, пайраҳаҳо", "Отмостки, полы, лёгкие фундаменты": "Гирди хона, фарш, таҳкурсиҳои сабук", "Фундаменты частных домов": "Таҳкурсии хонаҳои шахсӣ", "Фундаменты, лестницы, плиты": "Таҳкурсӣ, зинапоя, плитаҳо", "Перекрытия, колонны, балки": "Болопӯш, сутун, болор", "Конструкции с большой нагрузкой": "Сохторҳои сарбории калон", "Мосты, гидротехнические сооружения": "Пулҳо, иншооти гидротехникӣ", "Особо прочные конструкции": "Сохторҳои махсусан мустаҳкам", "Для несущих конструкций марку должен назначить проектировщик.": "Барои сохторҳои борбардор тамғаро бояд лоиҳакаш муайян кунад.", "Имя": "Ном", "Телефон": "Телефон", "Телефон:": "Телефон:", "Объём, м³": "Ҳаҷм, м³", "Адрес доставки": "Суроғаи расонидан", "Составить заявку": "Тартиб додани дархост", "Заявка ещё не отправлена. Скопируйте текст и отправьте нам в мессенджере.": "Дархост ҳанӯз фиристода нашудааст. Матнро нусхабардорӣ карда, ба мо тавассути мессенҷер фиристед.", "Скопировать": "Нусха гирифтан", "Скопировано": "Нусха гирифта шуд", "Адрес:": "Суроға:", "(добавим ваш адрес)": "(илова мешавад)", "Часы работы:": "Соатҳои корӣ:", "(добавим)": "(илова мешавад)", "Длина, м": "Дарозӣ, м", "Ширина, м": "Бар, м", "Толщина, м": "Ғафсӣ, м", "Общая длина ленты, м": "Дарозии умумии тасма, м", "Высота, м": "Баландӣ, м", "Диаметр, м": "Диаметр, м", "Количество, шт": "Миқдор, дона", "Заявка на бетон": "Дархост барои бетон", "Объём": "Ҳаҷм", "Адрес": "Суроға"};
+let lang="tg";
+const t=k=>lang==="tg"&&TG[k]||k;
+const $=i=>document.getElementById(i);
+const S={slab:[["Длина, м",6],["Ширина, м",4],["Толщина, м",0.1]],strip:[["Общая длина ленты, м",30],["Ширина, м",0.4],["Высота, м",0.8]],col:[["Диаметр, м",0.3],["Высота, м",2],["Количество, шт",10]]};
+let vol=0;
+function calc(){const [a,b,c]=["a","b","c"].map(i=>Math.max(0,+$(i).value||0));
+vol=($("shape").value==="col"?Math.PI*a*a/4*b*c:a*b*c)*1.05;
+$("v").textContent=vol.toFixed(2).replace(".",",")+" м³";$("vol").value=vol?vol.toFixed(2):""}
+function shape(){S[$("shape").value].forEach(([l,d],i)=>{const k="abc"[i];$("l"+k).textContent=t(l);$(k).value=d});calc()}
+$("shape").onchange=shape;["a","b","c"].forEach(i=>$(i).oninput=calc);shape();
+$("f").onsubmit=e=>{e.preventDefault();$("txt").value=`${t("Заявка на бетон")}\n${t("Имя")}: ${$("name").value}\n${t("Телефон")}: ${$("tel").value}\n${t("Марка")}: ${$("m").value}\n${t("Объём")}: ${$("vol").value} м³\n${t("Адрес")}: ${$("adr").value}`;$("res").hidden=false;$("copy").textContent=t("Скопировать")};
+$("copy").onclick=()=>navigator.clipboard.writeText($("txt").value).then(()=>$("copy").textContent=t("Скопировано")).catch(()=>$("txt").select());
+const nodes=[];
+const w=document.createTreeWalker(document.querySelector("main"),NodeFilter.SHOW_TEXT);
+while(w.nextNode()){const n=w.currentNode,k=n.nodeValue.trim();if(TG[k])nodes.push([n,n.nodeValue,k])}
+function setLang(l){lang=l;document.documentElement.lang=l;
+nodes.forEach(([n,o,k])=>n.nodeValue=o.replace(k,t(k)));
+S[$("shape").value].forEach(([x],i)=>$("l"+"abc"[i]).textContent=t(x));
+$("res").hidden=true;
+document.querySelectorAll("[data-l]").forEach(b=>{const on=b.dataset.l===l;b.setAttribute("aria-pressed",on);b.style.opacity=on?1:.55});
+try{localStorage.setItem("lang",l)}catch(e){}}
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let saved="tg";try{saved=localStorage.getItem("lang")||"tg"}catch(e){}
+setLang(saved);
+</script>
+</body>
+</html>
